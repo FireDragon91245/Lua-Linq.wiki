@@ -5,7 +5,7 @@ Materializes the current enumerable into a `list`.
 ## Overloads
 
 ```lua
-enum<T>:tolist(): list<T>
+enumerable<T>:tolist(): list<T>
 ```
 
 ## Examples

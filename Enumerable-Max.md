@@ -5,14 +5,50 @@ Returns the biggest item or projected value. You can use a selector and optional
 ## Overloads
 
 ```lua
-enum<T>:max(): T
-enum<K, V>:max(): V
-enum<T>:max(selector: fun(item: T): R): R
-enum<T>:max(selector: string): any
-enum<T>:max(selector: fun(item: T): R, is_bigger: fun(a: R, b: R): boolean): R
-enum<T>:max(selector: string, is_bigger: fun(a: any, b: any): boolean): any
-enum<T>:max(selector: fun(item: T): R, is_bigger: string): R
-enum<T>:max(selector: string, is_bigger: string): any
+enumerable<T>   :max():                                 T
+enumerable<K, V>:max():                                 V
+
+enumerable<T>   :max(selector: fun(item: T): R):        R
+enumerable<K, V>:max(selector: fun(key: K, value: V): R): R
+
+enumerable<T>   :max(selector: string):                 any
+enumerable<K, V>:max(selector: string):                 any
+
+enumerable<T>   :max(
+    selector:  fun(item: T): R,
+    is_bigger: fun(a: R, b: R): boolean
+): R
+enumerable<K, V>:max(
+    selector:  fun(key: K, value: V): R,
+    is_bigger: fun(a: R, b: R): boolean
+): R
+
+enumerable<T>   :max(
+    selector:  string,
+    is_bigger: fun(a: any, b: any): boolean
+): any
+enumerable<K, V>:max(
+    selector:  string,
+    is_bigger: fun(a: any, b: any): boolean
+): any
+
+enumerable<T>   :max(
+    selector:  fun(item: T): R,
+    is_bigger: string
+): R
+enumerable<K, V>:max(
+    selector:  fun(key: K, value: V): R,
+    is_bigger: string
+): R
+
+enumerable<T>   :max(
+    selector:  string,
+    is_bigger: string
+): any
+enumerable<K, V>:max(
+    selector:  string,
+    is_bigger: string
+): any
 ```
 
 ## Examples

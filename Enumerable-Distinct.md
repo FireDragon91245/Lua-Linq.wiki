@@ -5,12 +5,23 @@ Returns a new enumerable that removes duplicates. You can compare items directly
 ## Overloads
 
 ```lua
-enum<T>:distinct(): enumerable<T>
-enum<T>:distinct(comparer: equality_comparer): enumerable<T>
-enum<T>:distinct(keySelector: fun(item: T): K): enumerable<T>
-enum<T>:distinct(keySelector: fun(item: T): K, comparer: equality_comparer): enumerable<T>
-enum<T>:distinct(keySelector: string): enumerable<T>
-enum<T>:distinct(keySelector: string, comparer: equality_comparer): enumerable<T>
+enumerable<T>   :distinct():                                                  enumerable<T>
+enumerable<K, V>:distinct():                                                  enumerable<K, V>
+
+enumerable<T>   :distinct(comparer: equality_comparer):                       enumerable<T>
+enumerable<K, V>:distinct(comparer: equality_comparer):                       enumerable<K, V>
+
+enumerable<T>   :distinct(keySelector: fun(item: T): KD):                     enumerable<T>
+enumerable<K, V>:distinct(keySelector: fun(key: K, value: V): KD):            enumerable<K, V>
+
+enumerable<T>   :distinct(keySelector: fun(item: T): KD, comparer: equality_comparer): enumerable<T>
+enumerable<K, V>:distinct(keySelector: fun(key: K, value: V): KD, comparer: equality_comparer): enumerable<K, V>
+
+enumerable<T>   :distinct(keySelector: string):                               enumerable<T>
+enumerable<K, V>:distinct(keySelector: string):                               enumerable<K, V>
+
+enumerable<T>   :distinct(keySelector: string, comparer: equality_comparer):  enumerable<T>
+enumerable<K, V>:distinct(keySelector: string, comparer: equality_comparer):  enumerable<K, V>
 ```
 
 ## Examples

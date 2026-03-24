@@ -5,12 +5,14 @@ Returns the last item in the sequence, or the last projected value when you pass
 ## Overloads
 
 ```lua
-enum<T>:last(): T
-enum<K, V>:last(): K, V
-enum<T>:last(selector: fun(item: T): R): R
-enum<K, V>:last(selector: fun(key: K, value: V): R): R
-enum<T>:last(selector: string): any
-enum<K, V>:last(selector: string): any
+enumerable<T>   :last():                                        T
+enumerable<K, V>:last():                                        K, V
+
+enumerable<T>   :last(selector: fun(item: T): R):               R
+enumerable<K, V>:last(selector: fun(key: K, value: V): R):      R
+
+enumerable<T>   :last(selector: string):                        any
+enumerable<K, V>:last(selector: string):                        any
 ```
 
 ## Examples

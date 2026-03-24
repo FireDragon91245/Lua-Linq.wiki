@@ -5,12 +5,28 @@ Consumes an enumerable and builds a result. You can collect directly from the it
 ## Overloads
 
 ```lua
-enum<T>:collect(consumer: fun(enum: iter<T>): TO): TO
-enum<K, V>:collect(consumer: fun(enum: iter<K, V>): TO): TO
-enum<T>:collect(constructor: fun(): TO, consumer: fun(acc: TO, item: T)): TO
-enum<K, V>:collect(constructor: fun(): TO, consumer: fun(acc: TO, key: K, value: V)): TO
-enum<T>:collect(constructor: fun(): TO, consumer: fun(acc: TO, item: T), finalizer: fun(acc: TO): TFO): TFO
-enum<K, V>:collect(constructor: fun(): TO, consumer: fun(acc: TO, key: K, value: V), finalizer: fun(acc: TO): TFO): TFO
+enumerable<T>   :collect(consumer: fun(enum: iter<T>): TO):      TO
+enumerable<K, V>:collect(consumer: fun(enum: iter<K, V>): TO):   TO
+
+enumerable<T>   :collect(
+    constructor: fun(): TO,
+    consumer:    fun(acc: TO, item: T)
+): TO
+enumerable<K, V>:collect(
+    constructor: fun(): TO,
+    consumer:    fun(acc: TO, key: K, value: V)
+): TO
+
+enumerable<T>   :collect(
+    constructor: fun(): TO,
+    consumer:    fun(acc: TO, item: T),
+    finalizer:   fun(acc: TO): TFO
+): TFO
+enumerable<K, V>:collect(
+    constructor: fun(): TO,
+    consumer:    fun(acc: TO, key: K, value: V),
+    finalizer:   fun(acc: TO): TFO
+): TFO
 ```
 
 ## Examples

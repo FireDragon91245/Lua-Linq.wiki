@@ -5,12 +5,14 @@ Returns the first item in the sequence, or the first projected value when you pa
 ## Overloads
 
 ```lua
-enum<T>:first(): T
-enum<K, V>:first(): K, V
-enum<T>:first(selector: fun(item: T): R): R
-enum<K, V>:first(selector: fun(key: K, value: V): R): R
-enum<T>:first(selector: string): any
-enum<K, V>:first(selector: string): any
+enumerable<T>   :first():                                       T
+enumerable<K, V>:first():                                       K, V
+
+enumerable<T>   :first(selector: fun(item: T): R):              R
+enumerable<K, V>:first(selector: fun(key: K, value: V): R):     R
+
+enumerable<T>   :first(selector: string):                       any
+enumerable<K, V>:first(selector: string):                       any
 ```
 
 ## Examples

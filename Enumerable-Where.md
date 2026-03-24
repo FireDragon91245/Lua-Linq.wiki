@@ -5,16 +5,51 @@ Filters items and returns only the entries that match. It supports direct predic
 ## Overloads
 
 ```lua
-enum<T>:where(predicate: fun(item: T): boolean): enumerable<T>
-enum<K, V>:where(predicate: fun(key: K, value: V): boolean): enumerable<K, V>
-enum<T>:where(predicate: string): enumerable<T>
-enum<K, V>:where(predicate: string): enumerable<K, V>
-enum<T>:where(pattern: table): enumerable<T>
-enum<T>:where(pattern: table, comparer: equality_comparer): enumerable<T>
-enum<T>:where(selector: fun(item: T): R, value: R): enumerable<T>
-enum<T>:where(selector: fun(item: T): R, value: R, comparer: equality_comparer): enumerable<T>
-enum<T>:where(selector: string, value: any): enumerable<T>
-enum<T>:where(selector: string, value: any, comparer: equality_comparer): enumerable<T>
+enumerable<T>   :where(predicate: fun(item: T): boolean):           enumerable<T>
+enumerable<K, V>:where(predicate: fun(key: K, value: V): boolean):  enumerable<K, V>
+
+enumerable<T>   :where(predicate: string):                          enumerable<T>
+enumerable<K, V>:where(predicate: string):                          enumerable<K, V>
+
+enumerable<T>   :where(pattern: table):                             enumerable<T>
+enumerable<K, V>:where(pattern: table):                             enumerable<K, V>
+
+enumerable<T>   :where(pattern: table, comparer: equality_comparer): enumerable<T>
+enumerable<K, V>:where(pattern: table, comparer: equality_comparer): enumerable<K, V>
+
+enumerable<T>   :where(
+    selector: fun(item: T): R,
+    value:    R
+): enumerable<T>
+enumerable<K, V>:where(
+    selector: fun(key: K, value: V): R,
+    value:    R
+): enumerable<K, V>
+
+enumerable<T>   :where(
+    selector: fun(item: T): R,
+    value:    R,
+    comparer: equality_comparer
+): enumerable<T>
+enumerable<K, V>:where(
+    selector: fun(key: K, value: V): R,
+    value:    R,
+    comparer: equality_comparer
+): enumerable<K, V>
+
+enumerable<T>   :where(selector: string, value: any):               enumerable<T>
+enumerable<K, V>:where(selector: string, value: any):               enumerable<K, V>
+
+enumerable<T>   :where(
+    selector: string,
+    value:    any,
+    comparer: equality_comparer
+): enumerable<T>
+enumerable<K, V>:where(
+    selector: string,
+    value:    any,
+    comparer: equality_comparer
+): enumerable<K, V>
 ```
 
 ## Examples

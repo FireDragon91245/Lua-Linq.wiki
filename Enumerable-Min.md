@@ -5,14 +5,50 @@ Returns the smallest item or projected value. You can use a selector and optiona
 ## Overloads
 
 ```lua
-enum<T>:min(): T
-enum<K, V>:min(): V
-enum<T>:min(selector: fun(item: T): R): R
-enum<T>:min(selector: string): any
-enum<T>:min(selector: fun(item: T): R, is_smaller: fun(a: R, b: R): boolean): R
-enum<T>:min(selector: string, is_smaller: fun(a: any, b: any): boolean): any
-enum<T>:min(selector: fun(item: T): R, is_smaller: string): R
-enum<T>:min(selector: string, is_smaller: string): any
+enumerable<T>   :min():                                  T
+enumerable<K, V>:min():                                  V
+
+enumerable<T>   :min(selector: fun(item: T): R):         R
+enumerable<K, V>:min(selector: fun(key: K, value: V): R): R
+
+enumerable<T>   :min(selector: string):                  any
+enumerable<K, V>:min(selector: string):                  any
+
+enumerable<T>   :min(
+    selector:   fun(item: T): R,
+    is_smaller: fun(a: R, b: R): boolean
+): R
+enumerable<K, V>:min(
+    selector:   fun(key: K, value: V): R,
+    is_smaller: fun(a: R, b: R): boolean
+): R
+
+enumerable<T>   :min(
+    selector:   string,
+    is_smaller: fun(a: any, b: any): boolean
+): any
+enumerable<K, V>:min(
+    selector:   string,
+    is_smaller: fun(a: any, b: any): boolean
+): any
+
+enumerable<T>   :min(
+    selector:   fun(item: T): R,
+    is_smaller: string
+): R
+enumerable<K, V>:min(
+    selector:   fun(key: K, value: V): R,
+    is_smaller: string
+): R
+
+enumerable<T>   :min(
+    selector:   string,
+    is_smaller: string
+): any
+enumerable<K, V>:min(
+    selector:   string,
+    is_smaller: string
+): any
 ```
 
 ## Examples

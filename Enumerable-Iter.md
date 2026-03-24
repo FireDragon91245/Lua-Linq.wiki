@@ -5,8 +5,8 @@ Returns an iterator object so you can manually pull values or use a Lua `for` lo
 ## Overloads
 
 ```lua
-enum<T>:iter(): iter<T>
-enum<K, V>:iter(): iter<K, V>
+enumerable<T>   :iter(): iter<T>
+enumerable<K, V>:iter(): iter<K, V>
 ```
 
 ## Examples

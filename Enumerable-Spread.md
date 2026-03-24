@@ -5,12 +5,12 @@ Unpacks an enumerable into multiple return values. For key/value data you can ch
 ## Overloads
 
 ```lua
-enum<T>:spread(): ...T
-enum<K, V>:spread(): ...{ [1]: K, [2]: V }
-enum<K, V>:spread(mode: "Pairs"): ...{ [1]: K, [2]: V }
-enum<K, V>:spread(mode: "Keys"): ...K
-enum<K, V>:spread(mode: "Values"): ...V
-enum<K, V>:spread(mode: "Interwoven"): ...K | V
+enumerable<T>   :spread():                    ...T
+enumerable<K, V>:spread():                    ...{ [1]: K, [2]: V }
+enumerable<K, V>:spread(mode: "Pairs"):       ...{ [1]: K, [2]: V }
+enumerable<K, V>:spread(mode: "Keys"):        ...K
+enumerable<K, V>:spread(mode: "Values"):      ...V
+enumerable<K, V>:spread(mode: "Interwoven"):  ...K | V
 ```
 
 ## Examples

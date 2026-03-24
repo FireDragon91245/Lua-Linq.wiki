@@ -5,12 +5,14 @@ Checks whether the enumerable has at least one item, or at least one item matchi
 ## Overloads
 
 ```lua
-enum<T>:any(): boolean
-enum<K, V>:any(): boolean
-enum<T>:any(predicate: fun(item: T): boolean): boolean
-enum<K, V>:any(predicate: fun(key: K, value: V): boolean): boolean
-enum<T>:any(predicate: string): boolean
-enum<K, V>:any(predicate: string): boolean
+enumerable<T>   :any():                                         boolean
+enumerable<K, V>:any():                                         boolean
+
+enumerable<T>   :any(predicate: fun(item: T): boolean):         boolean
+enumerable<K, V>:any(predicate: fun(key: K, value: V): boolean): boolean
+
+enumerable<T>   :any(predicate: string):                        boolean
+enumerable<K, V>:any(predicate: string):                        boolean
 ```
 
 ## Examples

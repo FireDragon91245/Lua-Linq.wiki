@@ -5,18 +5,33 @@ Branches one source enumerable into multiple downstream consumers. This is usefu
 ## Overloads
 
 ```lua
-enum<T>:fork(): enumerable<T>, enumerable<T>
-enum<K, V>:fork(): enumerable<K, V>, enumerable<K, V>
-enum<T>:fork(
-    fork1: fun(enum: enumerable<T>): R1,
-    fork2: fun(enum: enumerable<T>): R2
+enumerable<T>   :fork(): enumerable<T>, enumerable<T>
+enumerable<K, V>:fork(): enumerable<K, V>, enumerable<K, V>
+
+enumerable<T>   :fork(
+    fork1: fun(enumerable: enumerable<T>): R1,
+    fork2: fun(enumerable: enumerable<T>): R2
 ): enumerable<R1 | R2>
-enum<T>:fork(fork1: fun(enum: enumerable<T>): R1, ..., fork10: fun(enum: enumerable<T>): R10): enumerable<R1 | ... | R10>
+enumerable<K, V>:fork(
+    fork1: fun(enumerable: enumerable<K, V>): R1,
+    fork2: fun(enumerable: enumerable<K, V>): R2
+): enumerable<R1 | R2>
+
+enumerable<T>   :fork(
+    fork1:  fun(enumerable: enumerable<T>): R1,
+    ...,
+    fork10: fun(enumerable: enumerable<T>): R10
+): enumerable<R1 | ... | R10>
+enumerable<K, V>:fork(
+    fork1:  fun(enumerable: enumerable<K, V>): R1,
+    ...,
+    fork10: fun(enumerable: enumerable<K, V>): R10
+): enumerable<R1 | ... | R10>
 ```
 
 ## Notes
 
-- Up to 10 fork callbacks are supported by the current overload set.
+- The overload set supports either no callbacks, or from 2 through 10 callbacks.
 
 ## Examples
 
