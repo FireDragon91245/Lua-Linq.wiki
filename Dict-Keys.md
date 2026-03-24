@@ -4,7 +4,9 @@ Returns an enumerable that yields only keys.
 
 ## Overloads
 
-- `dict:keys() -> enumerable`
+```lua
+dict<K, V>:keys(): enumerable<K>
+```
 
 ## Examples
 

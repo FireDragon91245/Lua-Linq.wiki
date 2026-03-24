@@ -4,7 +4,9 @@ Appends an item and returns the same list, which makes it convenient inside a ch
 
 ## Overloads
 
-- `list:add_transform(item) -> list`
+```lua
+list<T>:add_transform<U>(item: U): list<T|U>
+```
 
 ## Examples
 

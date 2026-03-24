@@ -4,7 +4,9 @@ Wraps a dict as a key/value enumerable.
 
 ## Overloads
 
-- `dict:enumerate() -> enumerable`
+```lua
+dict<K, V>:enumerate(): enumerable<K, V>
+```
 
 ## Examples
 

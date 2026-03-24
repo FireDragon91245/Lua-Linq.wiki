@@ -4,7 +4,9 @@ Returns a direct key/value iterator for Lua `for` loops or manual iteration.
 
 ## Overloads
 
-- `dict:iter() -> iter`
+```lua
+dict<K, V>:iter(): iter<K, V>
+```
 
 ## Examples
 

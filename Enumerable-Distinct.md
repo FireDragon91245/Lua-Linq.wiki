@@ -4,12 +4,14 @@ Returns a new enumerable that removes duplicates. You can compare items directly
 
 ## Overloads
 
-- `enum:distinct()`
-- `enum:distinct(comparer)`
-- `enum:distinct(function(...) return key end)`
-- `enum:distinct(function(...) return key end, comparer)`
-- `enum:distinct("selector")`
-- `enum:distinct("selector", comparer)`
+```lua
+enum<T>:distinct(): enumerable<T>
+enum<T>:distinct(comparer: equality_comparer): enumerable<T>
+enum<T>:distinct(keySelector: fun(item: T): K): enumerable<T>
+enum<T>:distinct(keySelector: fun(item: T): K, comparer: equality_comparer): enumerable<T>
+enum<T>:distinct(keySelector: string): enumerable<T>
+enum<T>:distinct(keySelector: string, comparer: equality_comparer): enumerable<T>
+```
 
 ## Examples
 

@@ -4,11 +4,14 @@ Creates or clones a dictionary-style collection. A dict stores key/value pairs a
 
 ## Constructor overloads
 
-- `linq.dict()`
-- `linq.dict(table)`
-- `linq.dict(existing_dict)`
-- `linq.dict(enumerable)`
-- `linq.dict(iter)`
+```lua
+linq.dict(): dict<any, any>
+linq.dict<K, V>(table: { [K]: V }): dict<K, V>
+linq.dict<K, V>(existing_dict: dict<K, V>): dict<K, V>
+linq.dict<K, V>(enumerable: enumerable<K, V>): dict<K, V>
+linq.dict<K, V>(iter: iter<K, V>): dict<K, V>
+linq.dict(table: table): dict<any, any>
+```
 
 ## Inherited API
 

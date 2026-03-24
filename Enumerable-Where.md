@@ -4,14 +4,18 @@ Filters items and returns only the entries that match. It supports direct predic
 
 ## Overloads
 
-- `enum:where(function(...) return true_or_false end)`
-- `enum:where("item => ...") or enum:where("k, v => ...")`
-- `enum:where({ pattern = value })`
-- `enum:where({ pattern = value }, comparer)`
-- `enum:where(function(...) return selected_value end, value)`
-- `enum:where(function(...) return selected_value end, value, comparer)`
-- `enum:where("selector", value)`
-- `enum:where("selector", value, comparer)`
+```lua
+enum<T>:where(predicate: fun(item: T): boolean): enumerable<T>
+enum<K, V>:where(predicate: fun(key: K, value: V): boolean): enumerable<K, V>
+enum<T>:where(predicate: string): enumerable<T>
+enum<K, V>:where(predicate: string): enumerable<K, V>
+enum<T>:where(pattern: table): enumerable<T>
+enum<T>:where(pattern: table, comparer: equality_comparer): enumerable<T>
+enum<T>:where(selector: fun(item: T): R, value: R): enumerable<T>
+enum<T>:where(selector: fun(item: T): R, value: R, comparer: equality_comparer): enumerable<T>
+enum<T>:where(selector: string, value: any): enumerable<T>
+enum<T>:where(selector: string, value: any, comparer: equality_comparer): enumerable<T>
+```
 
 ## Examples
 

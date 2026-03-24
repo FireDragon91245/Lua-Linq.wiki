@@ -4,7 +4,10 @@ Returns an iterator object so you can manually pull values or use a Lua `for` lo
 
 ## Overloads
 
-- `enum:iter()`
+```lua
+enum<T>:iter(): iter<T>
+enum<K, V>:iter(): iter<K, V>
+```
 
 ## Examples
 

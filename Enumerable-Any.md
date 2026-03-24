@@ -4,9 +4,14 @@ Checks whether the enumerable has at least one item, or at least one item matchi
 
 ## Overloads
 
-- `enum:any()`
-- `enum:any(function(...) return true_or_false end)`
-- `enum:any("item => ...") or enum:any("k, v => ...")`
+```lua
+enum<T>:any(): boolean
+enum<K, V>:any(): boolean
+enum<T>:any(predicate: fun(item: T): boolean): boolean
+enum<K, V>:any(predicate: fun(key: K, value: V): boolean): boolean
+enum<T>:any(predicate: string): boolean
+enum<K, V>:any(predicate: string): boolean
+```
 
 ## Examples
 

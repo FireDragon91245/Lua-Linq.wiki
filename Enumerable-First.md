@@ -4,9 +4,14 @@ Returns the first item in the sequence, or the first projected value when you pa
 
 ## Overloads
 
-- `enum:first()`
-- `enum:first(function(...) return projected end)`
-- `enum:first("selector")`
+```lua
+enum<T>:first(): T
+enum<K, V>:first(): K, V
+enum<T>:first(selector: fun(item: T): R): R
+enum<K, V>:first(selector: fun(key: K, value: V): R): R
+enum<T>:first(selector: string): any
+enum<K, V>:first(selector: string): any
+```
 
 ## Examples
 

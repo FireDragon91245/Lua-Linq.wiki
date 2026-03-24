@@ -4,7 +4,9 @@ Returns a direct iterator over list values.
 
 ## Overloads
 
-- `list:iter() -> iter`
+```lua
+list<T>:iter(): iter<T>
+```
 
 ## Examples
 

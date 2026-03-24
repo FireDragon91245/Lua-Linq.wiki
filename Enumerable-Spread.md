@@ -4,10 +4,14 @@ Unpacks an enumerable into multiple return values. For key/value data you can ch
 
 ## Overloads
 
-- `enum:spread()`
-- `enum:spread("Keys")`
-- `enum:spread("Values")`
-- `enum:spread("Interwoven")`
+```lua
+enum<T>:spread(): ...T
+enum<K, V>:spread(): ...{ [1]: K, [2]: V }
+enum<K, V>:spread(mode: "Pairs"): ...{ [1]: K, [2]: V }
+enum<K, V>:spread(mode: "Keys"): ...K
+enum<K, V>:spread(mode: "Values"): ...V
+enum<K, V>:spread(mode: "Interwoven"): ...K | V
+```
 
 ## Examples
 

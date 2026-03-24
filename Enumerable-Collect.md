@@ -4,9 +4,14 @@ Consumes an enumerable and builds a result. You can collect directly from the it
 
 ## Overloads
 
-- `enum:collect(function(iter) return result end)`
-- `enum:collect(function() return acc end, function(acc, ...) ... end)`
-- `enum:collect(function() return acc end, function(acc, ...) ... end, function(acc) return final end)`
+```lua
+enum<T>:collect(consumer: fun(enum: iter<T>): TO): TO
+enum<K, V>:collect(consumer: fun(enum: iter<K, V>): TO): TO
+enum<T>:collect(constructor: fun(): TO, consumer: fun(acc: TO, item: T)): TO
+enum<K, V>:collect(constructor: fun(): TO, consumer: fun(acc: TO, key: K, value: V)): TO
+enum<T>:collect(constructor: fun(): TO, consumer: fun(acc: TO, item: T), finalizer: fun(acc: TO): TFO): TFO
+enum<K, V>:collect(constructor: fun(): TO, consumer: fun(acc: TO, key: K, value: V), finalizer: fun(acc: TO): TFO): TFO
+```
 
 ## Examples
 

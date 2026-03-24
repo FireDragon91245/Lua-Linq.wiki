@@ -4,12 +4,14 @@ Creates or clones a list. A list keeps order, supports direct item access, and i
 
 ## Constructor overloads
 
-- `linq.list()`
-- `linq.list(a, b, c, ...)`
-- `linq.list(existing_list)`
-- `linq.list(enumerable)`
-- `linq.list(iter)`
-- `linq.list(table)`
+```lua
+linq.list(): list<any>
+linq.list<T>(...: T): list<T>
+linq.list<T>(list: list<T>): list<T>
+linq.list<T>(enumerable: enumerable<T>): list<T>
+linq.list<T>(iter: iter<T>): list<T>
+linq.list(table: table): list<any>
+```
 
 ## Inherited API
 

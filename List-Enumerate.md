@@ -4,7 +4,9 @@ Wraps a list as an enumerable so it can be consumed by enumerable pipeline metho
 
 ## Overloads
 
-- `list:enumerate() -> enumerable`
+```lua
+list<T>:enumerate(): enumerable<T>
+```
 
 ## Examples
 

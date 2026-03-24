@@ -4,9 +4,15 @@ Branches one source enumerable into multiple downstream consumers. This is usefu
 
 ## Overloads
 
-- `enum:fork() -> enum_a, enum_b`
-- `enum:fork(fork1, fork2)`
-- `enum:fork(fork1, fork2, ..., fork10)`
+```lua
+enum<T>:fork(): enumerable<T>, enumerable<T>
+enum<K, V>:fork(): enumerable<K, V>, enumerable<K, V>
+enum<T>:fork(
+    fork1: fun(enum: enumerable<T>): R1,
+    fork2: fun(enum: enumerable<T>): R2
+): enumerable<R1 | R2>
+enum<T>:fork(fork1: fun(enum: enumerable<T>): R1, ..., fork10: fun(enum: enumerable<T>): R10): enumerable<R1 | ... | R10>
+```
 
 ## Notes
 

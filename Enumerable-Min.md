@@ -4,13 +4,16 @@ Returns the smallest item or projected value. You can use a selector and optiona
 
 ## Overloads
 
-- `enum:min()`
-- `enum:min(function(...) return comparable end)`
-- `enum:min("selector")`
-- `enum:min(function(...) return comparable end, function(a, b) return a < b end)`
-- `enum:min("selector", function(a, b) return a < b end)`
-- `enum:min(function(...) return comparable end, "a, b => a < b")`
-- `enum:min("selector", "a, b => a < b")`
+```lua
+enum<T>:min(): T
+enum<K, V>:min(): V
+enum<T>:min(selector: fun(item: T): R): R
+enum<T>:min(selector: string): any
+enum<T>:min(selector: fun(item: T): R, is_smaller: fun(a: R, b: R): boolean): R
+enum<T>:min(selector: string, is_smaller: fun(a: any, b: any): boolean): any
+enum<T>:min(selector: fun(item: T): R, is_smaller: string): R
+enum<T>:min(selector: string, is_smaller: string): any
+```
 
 ## Examples
 

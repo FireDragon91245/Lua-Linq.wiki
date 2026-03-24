@@ -4,7 +4,9 @@ Appends an item to the end of the list in-place.
 
 ## Overloads
 
-- `list:add(item)`
+```lua
+list<T>:add(item: T)
+```
 
 ## Examples
 

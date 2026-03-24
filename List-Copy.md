@@ -4,7 +4,9 @@ Creates a shallow copy of the list.
 
 ## Overloads
 
-- `list:copy() -> list`
+```lua
+list<T>:copy(): list<T>
+```
 
 ## Examples
 

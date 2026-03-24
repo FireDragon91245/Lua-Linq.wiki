@@ -4,10 +4,13 @@ Projects each item into a new shape. For key/value enumerables you can return ju
 
 ## Overloads
 
-- `enum:select(function(item) return new_value end)`
-- `enum:select(function(key, value) return new_value end)`
-- `enum:select(function(key, value) return new_key, new_value end)`
-- `enum:select("item => ...") or enum:select("k, v => ...")`
+```lua
+enum<T>:select(selector: fun(item: T): R): enumerable<R>
+enum<K, V>:select(selector: fun(key: K, value: V): R): enumerable<R>
+enum<K, V>:select(selector: fun(key: K, value: V): (KO, VO)): enumerable<KO, VO>
+enum<T>:select(selector: string): enumerable<any> | enumerable<any, any>
+enum<K, V>:select(selector: string): enumerable<any> | enumerable<any, any>
+```
 
 ## Examples
 
