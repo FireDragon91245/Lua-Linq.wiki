@@ -20,10 +20,10 @@ The library is built around small chainable methods like `where`, `select`, `col
 local linq = require("linq")
 
 local names = linq.list(
-    { name = "iron plate", count = 120 },
-    { name = "copper cable", count = 450 },
-    { name = "steel plate", count = 40 }
-)
+        { name = "iron plate", count = 120 },
+        { name = "copper cable", count = 450 },
+        { name = "steel plate", count = 40 }
+    )
     :where("item => item.count >= 100")
     :select("item => item.name")
     :tolist()
