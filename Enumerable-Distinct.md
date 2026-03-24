@@ -24,6 +24,8 @@ enumerable<T>   :distinct(keySelector: string, comparer: equality_comparer):  en
 enumerable<K, V>:distinct(keySelector: string, comparer: equality_comparer):  enumerable<K, V>
 ```
 
+- `keySelector: string` acts as a key/property selector when it does not contain `=>`. If it contains `=>` it is treated as a lambda expression.
+
 ## Examples
 
 ```lua

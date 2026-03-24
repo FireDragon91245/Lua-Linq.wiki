@@ -15,6 +15,8 @@ enumerable<T>   :any(predicate: string):                        boolean
 enumerable<K, V>:any(predicate: string):                        boolean
 ```
 
+- `predicate: string` acts as a key/property selector when it does not contain `=>`. If it contains `=>` it is treated as a lambda expression.
+
 ## Examples
 
 ```lua

@@ -15,6 +15,8 @@ enumerable<T>   :last(selector: string):                        any
 enumerable<K, V>:last(selector: string):                        any
 ```
 
+- `selector: string` acts as a key/property selector when it does not contain `=>`. If it contains `=>` it is treated as a lambda expression.
+
 ## Examples
 
 ```lua

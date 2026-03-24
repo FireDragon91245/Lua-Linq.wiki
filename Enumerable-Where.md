@@ -52,6 +52,9 @@ enumerable<K, V>:where(
 ): enumerable<K, V>
 ```
 
+- `predicate: string` acts as a key/property selector when it does not contain `=>`. If it contains `=>` it is treated as a lambda expression.
+- `selector: string` follows the same rule for the selector/value overloads.
+
 ## Examples
 
 ```lua

@@ -13,6 +13,8 @@ enumerable<T>   :select(selector: string):                          enumerable<a
 enumerable<K, V>:select(selector: string):                          enumerable<any> | enumerable<any, any>
 ```
 
+- `selector: string` acts as a key/property selector when it does not contain `=>`. If it contains `=>` it is treated as a lambda expression.
+
 ## Examples
 
 ```lua
